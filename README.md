@@ -44,7 +44,7 @@ import CountryPicker from "@avaiyakapil/react-native-country-picker";
 />;
 ```
 
-### Proså
+### Pros
 
 | Pro               | Why it matters                 |
 | ----------------- | ------------------------------ |
@@ -154,7 +154,7 @@ import CountryPicker from "./components/CountryPicker";
 | Aspect       | @avaiyakapil  | react-native-phone-input | Custom           |
 | ------------ | ------------- | ------------------------ | ---------------- |
 | Countries    | 250+          | 200+                     | 65               |
-| New Arch兼容 | No            | No                       | Yes              |
+| New Architecture | No            | No                       | Yes              |
 | Dependencies | 3             | 0                        | 1                |
 | Maintenance  | Active        | Low                      | You decide       |
 | Bundle size  | ~550KB        | ~100KB                   | ~5KB             |
