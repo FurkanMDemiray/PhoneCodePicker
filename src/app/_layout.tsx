@@ -1,16 +1,20 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import React from 'react';
-import { useColorScheme } from 'react-native';
+import { NativeTabs } from "expo-router/build/native-tabs";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <NativeTabs>
+      <NativeTabs.Trigger name="index">
+        <NativeTabs.Trigger.Label>Avia Country Picker</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="phone" />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="phone">
+        <NativeTabs.Trigger.Label>Phone Input</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="phone.and.waveform" />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="customPicker">
+        <NativeTabs.Trigger.Label>Custom Picker</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="phone.down.waves.left.and.right" />
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }
