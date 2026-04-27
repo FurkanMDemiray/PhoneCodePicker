@@ -1,56 +1,178 @@
-# Welcome to your Expo app 👋
+# React Native Country/Phone Pickers — R&D README
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+> Comparison of three approaches for country code and phone number picker components in React Native apps.
 
-## Get started
+**Type:** Library / Custom Component
+**Status:** Mixed (see each)
+**Last updated:** 2025-04-27
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## @avaiyakapil/react-native-country-picker
 
-2. Start the app
+> Full-featured country picker with 250+ countries, flags, and calling codes.
 
-   ```bash
-   npx expo start
-   ```
+**Status:** Production-ready
+**License:** ISC
 
-In the output, you'll find options to open the app in a
+### Features
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- 250+ countries with flags (emoji) and calling codes
+- Built-in search/filter
+- Modal picker UI
+- TypeScript support
+- Customizable styling
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### Install
 
 ```bash
-npm run reset-project
+npm install @avaiyakapil/react-native-country-picker react-native-vector-icons react-native-safe-area-context
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Demo
 
-### Other setup steps
+```tsx
+import CountryPicker from "@avaiyakapil/react-native-country-picker";
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+<CountryPicker
+  countryCode="US"
+  onSelect={(code) => setCode(code)}
+  withFilter
+  withFlag
+  withCallingCode
+  withEmoji
+/>;
+```
 
-## Learn more
+### Proså
 
-To learn more about developing your project with Expo, look at the following resources:
+| Pro               | Why it matters                 |
+| ----------------- | ------------------------------ |
+| 250+ countries    | Covers virtually all use cases |
+| Drop-in component | Quick to integrate             |
+| TypeScript        | Type safety out of the box     |
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Cons
 
-## Join the community
+| Con                                  | Impact                          | Mitigation              |
+| ------------------------------------ | ------------------------------- | ----------------------- |
+| Uses vector icons                    | Extra dependency, larger bundle | Use emoji flags instead |
+| Not compatible with new architecture | Fails on RN 0.83+               | Use alternative         |
+| Limited customization                | Modal styling locked            | Fork and modify         |
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## react-native-phone-input
+
+> Phone input component with built-in country picker and validation.
+
+**Status:** Production-ready (older)
+**License:** MIT
+
+### Features
+
+- Phone number input with formatting
+- Country picker modal
+- Phone validation
+- Custom flag support
+
+### Install
+
+```bash
+npm install react-native-phone-input
+```
+
+### Demo
+
+```tsx
+import PhoneInput from "react-native-phone-input";
+
+<PhoneInput ref={phoneRef} initialCountry="us" />;
+```
+
+### Pros
+
+| Pro              | Why it matters                    |
+| ---------------- | --------------------------------- |
+| Phone validation | Built-in number validation        |
+| Formatting       | Auto-formats as user types        |
+| Customizable     | Flag, countries list configurable |
+
+### Cons
+
+| Con                     | Impact                  | Mitigation          |
+| ----------------------- | ----------------------- | ------------------- |
+| Older library           | Not actively maintained | Use alternatives    |
+| New architecture issues | May fail on RN 0.83+    | Test thoroughly     |
+| Limited docs            | Harder to debug         | Check GitHub issues |
+
+---
+
+## Custom Country Picker (Your Implementation)
+
+> Lightweight custom picker with 65 countries, search, and modal UI.
+
+**Status:** In development
+**License:** MIT
+
+### Features
+
+- 65 most-used countries with emoji flags
+- Searchable modal with filter
+- Uses react-native-safe-area-context
+- Full customization control
+
+### Install
+
+```tsx
+// Already in your codebase at src/components/
+import CountryPicker from "./components/CountryPicker";
+
+<CountryPicker selectedCountryCode="US" onSelect={handleSelect} />;
+```
+
+### Pros
+
+| Pro                         | Why it matters                  |
+| --------------------------- | ------------------------------- |
+| No extra dependencies       | Smaller bundle                  |
+| Full control                | Custom behavior/styling         |
+| New architecture compatible | Works on RN 0.83+               |
+| Lightweight                 | ~65 countries covers most cases |
+
+### Cons
+
+| Con             | Impact           | Mitigation                  |
+| --------------- | ---------------- | --------------------------- |
+| 65 countries    | Limited coverage | Add more to countries.ts    |
+| DIY maintenance | You own updates  | Add new countries as needed |
+
+---
+
+## Comparison
+
+| Aspect       | @avaiyakapil  | react-native-phone-input | Custom           |
+| ------------ | ------------- | ------------------------ | ---------------- |
+| Countries    | 250+          | 200+                     | 65               |
+| New Arch兼容 | No            | No                       | Yes              |
+| Dependencies | 3             | 0                        | 1                |
+| Maintenance  | Active        | Low                      | You decide       |
+| Bundle size  | ~550KB        | ~100KB                   | ~5KB             |
+| Best for     | Full coverage | Phone input+validation   | Lightweight apps |
+
+---
+
+## Adoption Checklist
+
+- [ ] If you need 250+ countries: use @avaiyakapil (with caveats for new arch)
+- [ ] If you need validation + input: use react-native-phone-input (test on new arch)
+- [ ] If you want full control + small bundle: use custom picker
+- [ ] Test on RN 0.83+ before production
+
+---
+
+## Further Reading
+
+- [NPM: @avaiyakapil/react-native-country-picker](https://www.npmjs.com/package/@avaiyakapil/react-native-country-picker)
+- [NPM: react-native-phone-input](https://www.npmjs.com/package/react-native-phone-input)
+- [Your custom picker code](./src/components/)
