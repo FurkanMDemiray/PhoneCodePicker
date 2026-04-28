@@ -1,30 +1,32 @@
+import PhoneInput from "@/components/PhoneInput";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import CountryPicker from "../components/CountryPicker";
-import { Country } from "../components/countries";
+import COUNTRIES, { Country } from "../components/countries";
 
 const customPicker = () => {
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [isValid, setIsValid] = useState(false);
 
   return (
     <View style={styles.container}>
-      <Text style={styles.subtitle}>Custom Country Picker</Text>
+      <Text style={styles.title}>Phone Input</Text>
+      <Text style={styles.subtitle}>Custom Phone Input with Validation</Text>
 
-      <View style={styles.pickerView}>
-        <CountryPicker
-          selectedCountryCode={selectedCountry?.code || "US"}
-          onSelect={(country) => setSelectedCountry(country)}
+      <View style={styles.inputContainer}>
+        <PhoneInput
+          initialCountryCode="US"
+          onPhoneChange={(phone, valid) => {
+            setPhoneNumber(phone);
+            setIsValid(valid);
+          }}
         />
       </View>
 
-      {selectedCountry && (
-        <View style={styles.result}>
-          <Text style={styles.resultFlag}>{selectedCountry.flag}</Text>
-          <Text style={styles.resultText}>
-            {selectedCountry.name} ({selectedCountry.dialCode})
-          </Text>
-        </View>
-      )}
+      <View style={styles.info}>
+        <Text style={styles.infoTitle}>Supported Countries:</Text>
+        <Text style={styles.infoText}>{COUNTRIES.length} countries</Text>
+      </View>
     </View>
   );
 };
@@ -38,10 +40,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 20,
   },
-  pickerView: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
   title: {
     fontSize: 24,
     fontWeight: "bold",
@@ -52,16 +50,21 @@ const styles = StyleSheet.create({
     color: "#666",
     marginBottom: 32,
   },
-  result: {
-    marginTop: 24,
+  inputContainer: {
+    width: "100%",
+    paddingHorizontal: 16,
+  },
+  info: {
+    marginTop: 32,
     alignItems: "center",
-    gap: 8,
   },
-  resultFlag: {
-    fontSize: 48,
+  infoTitle: {
+    fontSize: 14,
+    color: "#666",
   },
-  resultText: {
-    fontSize: 18,
+  infoText: {
+    fontSize: 16,
     color: "#007AFF",
+    fontWeight: "500",
   },
 });
